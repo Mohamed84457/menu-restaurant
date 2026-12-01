@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منيو مطعم النادي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #251f21; --ink-2: #6b6466; --hairline: #e6e1e2; --page: #fdfbfb; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--page); color: var(--ink); font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.5; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+.nadi-hero { position: relative; overflow: hidden; background: #ed1c24; color: #fff; border-radius: 24px; padding: 40px 16px 24px; text-align: center; box-shadow: 0 6px 18px rgba(237,28,36,.25); }
+.nadi-stripes { position: absolute; inset: 0 0 auto 0; height: 14px; background: repeating-linear-gradient(90deg, #fff 0 14px, #ed1c24 14px 28px); }
+.nadi-brand { font-size: 38px; line-height: 1.2; font-weight: 800; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.nadi-sub { margin-top: 6px; font-size: 15px; opacity: .95; }
+.nadi-calls { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.nadi-calls a { background: #ffd500; color: #251f21; border-radius: 999px; padding: 0 18px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; font-size: 16px; text-decoration: none; box-shadow: 0 3px 0 rgba(0,0,0,.18); }
+.nadi-search { box-sizing: border-box; width: 100%; margin-top: 18px; min-height: 50px; padding: 0 18px; border: 2px solid #ffd500; border-radius: 999px; font: inherit; font-size: 16px; background: #fff; color: var(--ink); }
+.nadi-search:focus { outline: none; border-color: #ed1c24; }
+.nadi-chips { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 6px; scrollbar-width: none; }
+.nadi-chip { flex: none; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #ed1c24; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.nadi-group { margin-top: 28px; }
+.nadi-group-title { margin: 0 0 4px; text-align: center; font-size: 26px; font-weight: 800; color: #ed1c24; display: flex; align-items: center; gap: 12px; }
+.nadi-group-title::before, .nadi-group-title::after { content: ''; flex: 1; height: 8px; background: repeating-linear-gradient(90deg, #ed1c24 0 8px, #fff 8px 16px); border-radius: 4px; }
+.nadi-cat { margin-top: 20px; scroll-margin-top: 8px; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 14px rgba(37,31,33,.12); }
+.nadi-title { margin: 0; background: #ffd500; color: #251f21; font-size: 22px; line-height: 1.3; padding: 12px 18px; border-bottom: 4px solid #ed1c24; }
+.nadi-list { list-style: none; margin: 0; padding: 4px 18px; background: #fff; }
+.nadi-item { display: flex; align-items: baseline; gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--hairline); }
+.nadi-item:last-child { border-bottom: 0; }
+.nadi-name { font-size: 16px; line-height: 1.5; color: var(--ink); }
+.nadi-dots { flex: 1; min-width: 12px; border-bottom: 2px dotted #c0bebf; transform: translateY(-4px); }
+.nadi-price { font-weight: 800; font-size: 17px; color: #ed1c24; flex: none; }
+.nadi-empty { text-align: center; color: var(--ink-2); padding: 24px 0; }
+@media (min-width: 768px) { .nadi-list { columns: 2; column-gap: 36px; } .nadi-item { break-inside: avoid; } }
+
+.nadi-prices { display: flex; gap: 12px; flex: none; }
+.nadi-pp { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.2; min-width: 38px; }
+.nadi-pp small { font-size: 11px; color: var(--ink-2); font-weight: 600; }
+.nadi-row { display: flex; align-items: flex-end; gap: 8px; }
+.nadi-item { display: block; }
+.nadi-desc { font-size: 13px; line-height: 1.6; color: var(--ink-2); margin-top: 2px; padding-inline-end: 4px; }
+.nadi-note { margin: 0; padding: 8px 18px 0; background: #fff; color: #ed1c24; font-weight: 700; font-size: 14px; }
+.nadi-subhead { list-style: none; margin: 10px 0 0; padding: 6px 12px; background: #fff3b0; border-radius: 10px; font-weight: 800; font-size: 15px; color: #251f21; break-inside: avoid; }
+.nadi-closing { text-align: center; color: var(--ink-2); margin: 28px 0 8px; font-size: 14px; }
+.nadi-hero { margin-top: 0; }
+
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="nadi-hero">
+    <div class="nadi-stripes" aria-hidden="true"></div>
+    <div class="nadi-brand">مطعم النادي</div>
+    <div class="nadi-sub">نادي ماتركس طنطا</div>
+    <div class="nadi-calls">
+      <a href="tel:01005551825" dir="ltr">0100 5551 825</a>
+      <a href="tel:01005551807" dir="ltr">0100 5551 807</a>
+    </div>
+  </header>
+  <input id="q" class="nadi-search" type="search" placeholder="ابحث في المنيو" aria-label="ابحث في المنيو">
+  <nav id="chips" class="nadi-chips" aria-label="أقسام المنيو"></nav>
+  <div id="menu"></div>
+  <p id="closing" class="nadi-closing"></p>
+</main>
+<script>
+// بيانات المنيو. كل سطر: الاسم|السعر (أو سعرين مفصولين بـ / )|الوصف. السطر اللي بيبدأ بـ # عنوان فرعي.
+// One line per item: name|price (or p1/p2 for size columns, in print order left to right)|description. A line starting with # starts a sub-heading.
+const L = (s) => {
+    const out = []; let sub;
+    for (const raw of s.trim().split('\n')) {
+        const line = raw.trim(); if (!line) continue;
+        if (line.startsWith('#')) { sub = line.slice(1).trim(); continue; }
+        const [name, p, desc] = line.split('|');
+        const it = { name: name.trim(), prices: p.trim().split('/').map(Number) };
+        if (desc) it.desc = desc.trim();
+        if (sub) { it.sub = sub; sub = undefined; }
+        out.push(it);
+    }
+    return out;
+};
+const drinks = [
+{ id: 'hot', title: 'مشروبات ساخنة', items: L(`
+شاي ليبتون|20
+شاي أحمد تي|20
+شاي أخضر|20
+شاي فليفر|25
+أعشاب|25
+قهوة تركى سنجل|30
+قهوة تركى دوبل|40
+اسبرسو|40
+اسبرسو دوبل|50
+قهوة فرنساوي|55
+قهوة بندق|55
+نسكافية|65
+كابتشينو|65
+لاتيه|65
+هوت شوكليت|65
+شاي لاتية|35
+بليلة|45
+حمص الشام|45
+سحلب|50
+قرفة حليب|45
+قرفة زنجبيل حليب|45
+قهوة فرنساوي نوتيلا|65
+كورتو|65
+اسبانش لاتيه|75
+هوت سيدر|65
+قهوة موكا|65
+أمريكان كوفي|55`) },
+{ id: 'cold', title: 'مشروبات باردة', items: L(`
+آيس كوفي|60
+آيس لاتيه|65
+فرابتشينو|75
+آيس موكا|65
+آيس شوكليت|70
+آيس اسبانش لاتيه|80
+آيس كراميل ميكاتو|75`) },
+{ id: 'juice', title: 'عصائر', items: L(`
+ليمون|35
+ليمون نعناع|40
+مانجو|65
+جوافة|60
+برتقال|55
+فراولة|60
+موز|60
+رمان|60
+بطيخ|60
+بينا كولادا|75
+بلح باللبن|60`) },
+{ id: 'cocktail', title: 'كوكتيل', items: L(`
+منهاتن|75
+فلوريدا|75
+فور سيزون|80
+تروبيكال|90
+ريلاكس|75
+ميكس النادي|90`) },
+{ id: 'soda', title: 'صودا', items: L(`
+موخيتو|65
+موخيتو باشون|80
+موخيتو فليفر|70
+كيوي منت اسلاش|70
+صن شاين|75
+شيري كولا|75
+بلو سكاي|70
+لافندر|70
+بلو هاواي|70
+ريد بول موخيتو|90`) },
+{ id: 'shake', title: 'ميلك شيك', items: L(`
+فانيليا|65
+شوكليت|70
+فراولة|70
+مانجو|80
+كراميل|75
+توت|75
+كوفي|75
+نوتيلا|85
+لوتس|85
+فليفر ميلك شيك|85
+اوريو ميلك شيك|85`) },
+{ id: 'smoothie', title: 'سموزي', items: L(`
+ليمون|45
+مانجو|70
+فراولة|65
+بطيخ|65
+توت|65
+رمان|65
+جوافة|65
+كيوي|75
+خوخ|70
+أناناس|70
+كركديه توت|65
+مانجو باشون|70`) },
+{ id: 'sweets', title: 'حلويات', items: L(`
+تشيز كيك|85
+تشيز كيك بلو بيري|90
+تشيز كيك نوتيلا|90
+تشيز كيك فراولة|90
+تشيز كيك لوتس|90
+شوكليت كيك|90
+نوتيلا كيك|90
+مولتن كيك|98
+سينابون|95
+روشية|90`) },
+{ id: 'madness', title: 'مادنس', items: L(`
+تشيز مادنس|95
+شوكليت مادنس|105
+اوريو مادنس|105
+فروت مادنس|105`) },
+{ id: 'fruit', title: 'فروت سلاد', items: L(`
+كلاسيك فروت سلاد|105
+تروبيكال فروت سلاد|110`) },
+{ id: 'extras', title: 'إضافات', items: L(`
+لبن|20
+صوص|20
+فليفر|25
+نوتيلا|30
+اوريو|30
+كريم شانتية|30
+اسبريسو|30
+صوص لوتس|30
+مكسرات|30
+فاكهة|30`) },
+{ id: 'soft', title: 'مشروبات غازية', items: L(`
+بيبسي|25
+بيبسي كافيه|30
+بيج كولا|15
+v cola|30
+فيروز|35
+بيريل|35
+مياة صغيرة|10`) },
+];
+
+
+const food = [
+{ id: 'mains', title: 'أطباق رئيسية', items: L(`
+وجبة ميكس مشاوي|255|كفتة - شيش طاووق - صدور دجاج - أرز - بطاطس - مخلل - طحينة - توميه - سلطة خضراء
+وجبة كفتة ع الفحم|220|ربع كفته - أرز بسمتي - بطاطس - خبز - مخلل - طحينة - سلطة خضراء
+وجبة شيش طاووق|195|قطع شيش طاووق - أرز بسمتى - بطاطس - خبز - مخلل - طحينة
+وجبة اسكالوب دجاج|195|صدور دجاج مقلية - أرز - كول سلو - بطاطس - سلطة خضراء
+وجبة كرسبي|155|٣ قطع استربس مقرمش - أرز - بطاطس - كول سلو
+نصف فرخة|215|نصف فرخة - خبز - مخلل - طحينة - سلطة خضراء - أرز - بطاطس
+ربع فرخ (ورك)|120|ربع فرخة - خبز - مخلل - طحينة - أرز - بطاطس
+ربع فرخة (صدر)|130|ربع فرخة - خبز - مخلل - طحينة - أرز - بطاطس
+وجبة ربع طرب|220|ربع طرب - سلطة خضراء - مخلل - طحينة - عيش
+وجبة ربع سجق|185|ربع سجق - سلطة خضراء - مخلل - طحينة - عيش
+ورقة لحمة|245
+موزة ضاني|465
+وجبة اسبيشيال|365|كباب - كفتة - شيش طاووق مع أرز بسمتي وسلطة ومخلل وطحينة`) },
+{ id: 'grill', title: 'جديد مشاوي', note: 'حسب الوزن', cols: ['تلت', 'نصف'], items: L(`
+كباب|375/550
+كفتة|285/410
+طرب|305/450
+سجق|285/410
+مشكل|355/525
+شيش طاووق|170/250`) },
+{ id: 'sandwich', title: 'السندوتشات', items: L(`
+شيش طاووق|115|صدور على الفحم - توميه - خس - بطاطس
+فاهيتا دجاج|125|شرائح دجاج مشوي - فلفل ألوان مشوي - باربيكيو
+اسكالوب دجاج اكسترا|125|دجاج مقلي - طماطم - بطاطس - مايونيز - كاتشب - شيدر
+تشكن كرانشي|125|قطع الكرسبي تشكن مع التركي المدخن - صوص شيدر - صوص المايونيز
+تشكن سوبريم|125|قطع الدجاج المقرمش مع الخس والطماطم والجبنة وصوص الرانش
+كفتة|105|قطع الكفتة المشوية مع السلطة الخضراء وصوص الطحينة
+سندوتش تويستر|90`) },
+{ id: 'burger', title: 'البرجر', items: L(`
+برجر كلاسيك|135|قطعة برجر ١٤ جرام - بصل - خس - صوص شيدر - خيار مخلل
+برجر سوبريم|145|قطعة برجر ١٤ جرام - شريحة بيف مدخن - خس - شرائح الطماطم - خيار مخلل - صوص تكساس
+تشيزي برجر|150|قطعة برجر ١٤ جرام - أصابع الموزريلا - خس - مايونيز - صوص شيدر
+برجر فاير|125|صدور دجاج مقرمشة بالهالبينو - صوص شيدر - خس - هالبينو صوص
+كرسبي فرايد تشكن|130|صدور دجاج مقرمش - سموك تركي - صوص جبنة شيدر خس - طماطم - خيارمخلل - صوص كونترى
+برجر تشكن مشروم|135|صدور دجاج مقرمشة - مشروم مشوي طازة - موزريلا - مايونيز - خس
+رانش كرانش|135|صدور دجاج مقرمشة - سموك تركي - صوص شيدر - خس - رانش صوص`) },
+{ id: 'pasta', title: 'المكرونة', items: L(`
+مكرونة كرات لحم|195|باستا - كرات لحم - فلفل ألوان - زيتون
+مكرونة ألفريدو|190|باستا - وايت صوص - صدور دجاج - مشروم - رشة جبنة رومي
+مكرونة كوردن بلو|195|باستا - وايت صوص - صدور دجاج - سموك تركي - سموك بيف - موزريلا - شيدر أحمر
+مكرونة سي فود|245|باستا - وايت صوص - جمبري - صوابع كابوريا - فلفل ألوان
+مكرونة نجرسكو|195|باستا - وايت صوص - صدور دجاج - موزريلا
+مكرونة كرسبي|185|باستا - وايت صوص - قطع الكرسبي المقرمشة
+مكرونة اربياتا|80|باستا - فلفل ألوان - زيتون - هالبينو - مشروم
+مكرونة وايت صوص|95|باستا - وايت صوص`) },
+{ id: 'pizza', title: 'البيتزا', cols: ['L', 'M'], items: L(`
+# كلاسيك
+بيتزا مارجريتا|155/125|موزريلا - صوص
+بيتزا خضروات|165/135|موزريلا - فلفل أخضر - طماطم - زيتون - صوص - بصل
+بيتزا تشيز لافرز|185/150|برميزان - موزاريلا - فوندال - شيدر - فلفل - زيتون
+# اللحوم
+بيتزا بيبروني|195/160
+بيتزا سجق|185/155|صوص خاص - سجق - طماطم - زيتون - موزريلا - فلفل الوان
+بيتزا جوس برجر|185/155|صوص شيدر - فلفل - برجر - موزريلا - صوص بيج تستي
+بيتزا هوت دوج|185/155|صوص بيتزا - هوت دوج - فلفل الوان - زيتون - موزريلا
+بيتزا سوبر سوبريم|235/185|صوص بيتزا - سلامي - لحم مفروم - هوت دوج - زيتون - فلفل الوان - موزريلا
+# فراخ
+بيتزا تشكن كرسبي|225/170|قطع دجاج كرسبي مقرمش - صوص بيتزا - موزريلا - فلفل الوان - زيتون
+بيتزا تشكن باربيكيو|225/180|صوص بيتزا - قطع دجاج مع صوص باربيكيو - فلفل - زيتون - موزريلا
+بيتزا تشكن رانش|235/185|صوص بيتزا - قطع دجاج مع صوص الرانش - فلفل - زيتون - موزريلا
+تشكن بيتزا|220/170|صوص بيتزا - قطع دجاج - فلفل الوان - زيتون - موزريلا
+# سي فود
+بيتزا تونة|195|صوص - تونه - بصل - زيتون - طماطم - موزريلا - فلفل الوان
+بيتزا سي فود رانش|350
+بيتزا جمبري|340
+بيتزا سي فود|340|صوص خاص - كابوريا - جمبري - كاليماري - زيتون - بصل - فلفل أخضر موزريلا`) },
+{ id: 'fatir-had', title: 'فطير حادق', cols: ['L', 'M'], items: L(`
+فطيرة سجق جبنة|280/245
+فطيرة سجق كيري|285/245
+فطيرة سجق بسطرمة كيري|280/240
+فطيرة سوبر سوبريم|285/245
+فطيرة لحم مفروم|280/240
+فطيرة بسطرمة جبنة|280/245
+فطيرة ميكس جبن|265/230
+فطيرة باربيكيو دجاج|295/245
+فطيرة رانش دجاج|295/245
+فطيرة ميكس دجاج|285/245
+فطيرة مشلتت|150|يقدم مع ثلاث أنواع غموس من اختيارك عسل أبيض أو أسود - جبنة قديمة - عسل أسمر بطحينة`) },
+{ id: 'fatir-sweet', title: 'فطير حلو', items: L(`
+فطيرة بغاشة|85
+فطيرة قشطة وعسل|115
+فطيرة كاستر|95
+فطيرة نوتيلا لوتس|175`) },
+{ id: 'tagen', title: 'الطواجن', items: L(`
+طاجن لسان عصفور باللحمة|220
+طاجن خضار مشكل باللحمة|215
+طاجن خضار مشكل سادة|65
+طاجن بطاطس سادة|65
+طاجن فتة بالكوارع|225
+طاجن عكاوي بالبصل|275
+طاجن عكاوي بلسان العصفور|275
+طاجن فتة باللحمة محمرة|225
+طاجن لحم بالبصل|215
+طاجن ورق عنب بالكوارع|250
+طاجن بطاطس باللحمة|220
+طاجن بامية باللحمة|225
+طاجن سجق|220
+طاجن مكرونة بشاميل|90`) },
+{ id: 'trays', title: 'الصواني', items: L(`
+صنية الصحاب|510|نص فرخة - ربع كفتة - طاجن مكرونة بشاميل - أرز بسمتي - سلطة خضراء - طحينة
+صنية اللمة|850|نص كفتة - ربع شيش طاووق - ربع سجق - ربع طرب - أرز بسمتي - سلطة خضراء - طحينة
+صنية النادي|1050|نص كفتة - نص شيش طاووق - ربع سجق - ربع طرب - أرز بسمتي - سلطات`) },
+{ id: 'soup', title: 'الشوربة', items: L(`
+شوربة لسان عصفور|30
+شوربة كوارع|95
+شوربة كريم بالفراخ|95
+شوربة كريم بالمشروم|75`) },
+{ id: 'mahshi', title: 'المحاشي', cols: ['وسط', 'كبير'], items: L(`
+محاشي ورق عنب|75/95
+محاشي مشكل|75/95
+محاشي ممبار|75/95
+حمام محشي (سعر الفرد)|200`) },
+{ id: 'fries', title: 'البطاطس', items: L(`
+بطاطس|35
+بطاطس مايونيز و كاتشب|45
+بطاطس صوص الشيدر|55
+بطاطس تكساس|55`) },
+{ id: 'food-extras', title: 'إضافات', chip: 'إضافات الأكل', items: L(`
+ريزو كرسبي|90
+دجاج|55
+لحوم|45
+سي فود|85
+جمبري|85
+مشروم|25
+موزريلا|25
+مخلل|10
+ثومية|20
+كول سلو|25
+صوص شيدر|22
+رانش|25
+باربيكيو|20
+أرز بسمتي|45
+أرز شعرية|40
+سلطة خضراء|15`) },
+];
+
+// Groups are shown in this order.
+const groups = [
+    { id: 'food', title: 'الأكل', categories: food },
+    { id: 'drinks', title: 'المشروبات', categories: drinks },
+];
+const categories = groups.flatMap((g) => g.categories);
+
+</script>
+<script>
+const total = categories.reduce((n, c) => n + c.items.length, 0);
+const norm = (s) => s.replace(/[\u064B-\u065F\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().trim();
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+
+const chips = document.getElementById('chips');
+categories.forEach((c) => {
+  const b = el('button', 'nadi-chip', c.chip || c.title);
+  b.type = 'button';
+  b.onclick = () => { const t = document.getElementById('cat-' + c.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  chips.appendChild(b);
+});
+
+const menu = document.getElementById('menu');
+function render(q) {
+  const nq = norm(q);
+  menu.textContent = '';
+  let any = false;
+  groups.forEach((g) => {
+    const cats = g.categories
+      .map((c) => ({ ...c, items: nq ? c.items.filter((i) => norm(i.name).includes(nq) || norm(c.title).includes(nq)) : c.items }))
+      .filter((c) => c.items.length > 0);
+    if (!cats.length) return;
+    any = true;
+    const grp = el('div', 'nadi-group');
+    if (groups.length > 1) { const h = el('h2', 'nadi-group-title'); h.appendChild(el('span', '', g.title)); grp.appendChild(h); }
+    cats.forEach((c) => {
+      const sec = el('section', 'nadi-cat'); sec.id = 'cat-' + c.id;
+      sec.appendChild(el('h3', 'nadi-title', c.title));
+      if (c.note) sec.appendChild(el('p', 'nadi-note', c.note));
+      const ul = el('ul', 'nadi-list');
+      c.items.forEach((i) => {
+        if (i.sub) ul.appendChild(el('li', 'nadi-subhead', i.sub));
+        const li = el('li', 'nadi-item');
+        const row = el('div', 'nadi-row');
+        row.appendChild(el('span', 'nadi-name', i.name));
+        const dots = el('span', 'nadi-dots'); dots.setAttribute('aria-hidden', 'true'); row.appendChild(dots);
+        const prices = el('span', 'nadi-prices');
+        i.prices.forEach((p, n) => {
+          const pp = el('span', 'nadi-pp');
+          if (i.prices.length > 1 && c.cols) pp.appendChild(el('small', '', c.cols[n]));
+          const pr = el('span', 'nadi-price', String(p)); pr.dir = 'ltr'; pp.appendChild(pr);
+          prices.appendChild(pp);
+        });
+        row.appendChild(prices); li.appendChild(row);
+        if (i.desc) li.appendChild(el('div', 'nadi-desc', i.desc));
+        ul.appendChild(li);
+      });
+      sec.appendChild(ul); grp.appendChild(sec);
+    });
+    menu.appendChild(grp);
+  });
+  if (!any) menu.appendChild(el('p', 'nadi-empty', 'مفيش نتائج للبحث ده'));
+}
+document.getElementById('q').addEventListener('input', (e) => render(e.target.value));
+document.getElementById('closing').textContent = categories.length + ' قسم، ' + total + ' صنف. الأسعار بالجنيه.';
+render('');
+
+</script>
+</body>
+</html>
